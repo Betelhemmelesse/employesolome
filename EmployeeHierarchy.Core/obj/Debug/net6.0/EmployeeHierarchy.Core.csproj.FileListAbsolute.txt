@@ -1,0 +1,12 @@
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Core\bin\Debug\net6.0\EmployeeHierarchy.Core.deps.json
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Core\bin\Debug\net6.0\EmployeeHierarchy.Core.dll
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Core\bin\Debug\net6.0\EmployeeHierarchy.Core.pdb
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Core\obj\Debug\net6.0\EmployeeHierarchy.Core.csproj.AssemblyReference.cache
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Core\obj\Debug\net6.0\EmployeeHierarchy.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Core\obj\Debug\net6.0\EmployeeHierarchy.Core.AssemblyInfoInputs.cache
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Core\obj\Debug\net6.0\EmployeeHierarchy.Core.AssemblyInfo.cs
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Core\obj\Debug\net6.0\EmployeeHierarchy.Core.csproj.CoreCompileInputs.cache
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Core\obj\Debug\net6.0\EmployeeHierarchy.Core.dll
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Core\obj\Debug\net6.0\refint\EmployeeHierarchy.Core.dll
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Core\obj\Debug\net6.0\EmployeeHierarchy.Core.pdb
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Core\obj\Debug\net6.0\ref\EmployeeHierarchy.Core.dll

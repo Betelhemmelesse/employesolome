@@ -1,0 +1,17 @@
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Infrastructure\obj\Debug\net6.0\EmployeeHierarchy.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Infrastructure\obj\Debug\net6.0\EmployeeHierarchy.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Infrastructure\obj\Debug\net6.0\EmployeeHierarchy.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Infrastructure\obj\Debug\net6.0\EmployeeHierarchy.Infrastructure.AssemblyInfo.cs
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Infrastructure\obj\Debug\net6.0\EmployeeHierarchy.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Infrastructure\bin\Debug\net6.0\EmployeeHierarchy.Infrastructure.deps.json
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Infrastructure\bin\Debug\net6.0\EmployeeHierarchy.Infrastructure.runtimeconfig.json
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Infrastructure\bin\Debug\net6.0\EmployeeHierarchy.Infrastructure.dll
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Infrastructure\bin\Debug\net6.0\EmployeeHierarchy.Infrastructure.pdb
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Infrastructure\bin\Debug\net6.0\EmployeeHierarchy.Core.dll
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Infrastructure\bin\Debug\net6.0\EmployeeHierarchy.Core.pdb
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Infrastructure\obj\Debug\net6.0\Employee.F44EB5A8.Up2Date
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Infrastructure\obj\Debug\net6.0\EmployeeHierarchy.Infrastructure.dll
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Infrastructure\obj\Debug\net6.0\refint\EmployeeHierarchy.Infrastructure.dll
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Infrastructure\obj\Debug\net6.0\EmployeeHierarchy.Infrastructure.pdb
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Infrastructure\obj\Debug\net6.0\EmployeeHierarchy.Infrastructure.genruntimeconfig.cache
+C:\Users\Solo_Bereket\Documents\employee-hierarchy-backend\EmployeeHierarchy.Infrastructure\obj\Debug\net6.0\ref\EmployeeHierarchy.Infrastructure.dll
