@@ -1,0 +1,234 @@
+<div class="flex flex-col gap-6">
+  <!-- Header -->
+  <div>
+    <h1 class="text-2xl font-bold text-slate-900">Dashboard</h1>
+    <p class="mt-1 text-sm text-slate-500">
+      Welcome back, <span class="font-medium text-slate-700">{{ username }}</span>
+    </p>
+  </div>
+
+  <!-- Loading state -->
+  @if (isLoading) {
+    <div class="flex items-center justify-center py-20">
+      <svg
+        class="h-8 w-8 animate-spin text-primary-600"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          class="opacity-25"
+          cx="12"
+          cy="12"
+          r="10"
+          stroke="currentColor"
+          stroke-width="4"
+        ></circle>
+        <path
+          class="opacity-75"
+          fill="currentColor"
+          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+        ></path>
+      </svg>
+    </div>
+  } @else {
+    <!-- Stat cards -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Total Employees -->
+      <div class="card p-5">
+        <div class="flex items-center gap-4">
+          <div
+            class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-primary-100 text-primary-600"
+          >
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+              />
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-slate-500">Total Employees</p>
+            <p class="text-2xl font-bold text-slate-900">{{ totalEmployees }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Root Employees -->
+      <div class="card p-5">
+        <div class="flex items-center gap-4">
+          <div
+            class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600"
+          >
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
+              />
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-slate-500">Root Employees</p>
+            <p class="text-2xl font-bold text-slate-900">{{ rootEmployees }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hierarchy Depth -->
+      <div class="card p-5">
+        <div class="flex items-center gap-4">
+          <div
+            class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-600"
+          >
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"
+              />
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-slate-500">Hierarchy Depth</p>
+            <p class="text-2xl font-bold text-slate-900">
+              {{ hierarchyDepth }} {{ hierarchyDepth === 1 ? 'level' : 'levels' }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teams (Root nodes) -->
+      <div class="card p-5">
+        <div class="flex items-center gap-4">
+          <div
+            class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-600"
+          >
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+              />
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-slate-500">Teams</p>
+            <p class="text-2xl font-bold text-slate-900">{{ rootEmployees }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick actions + Recent employees -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <!-- Quick Actions -->
+      <div class="card p-5">
+        <h2 class="mb-4 text-lg font-semibold text-slate-900">Quick Actions</h2>
+        <div class="flex flex-col gap-3">
+          <a routerLink="/employees/new" class="btn-primary w-full justify-center">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"
+              />
+            </svg>
+            Add Employee
+          </a>
+          <a routerLink="/hierarchy" class="btn-secondary w-full justify-center">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"
+              />
+            </svg>
+            View Hierarchy
+          </a>
+          <a routerLink="/employees" class="btn-secondary w-full justify-center">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 10h16M4 14h16M4 18h16"
+              />
+            </svg>
+            View All Employees
+          </a>
+        </div>
+      </div>
+
+      <!-- Recent Employees -->
+      <div class="card p-5 lg:col-span-2">
+        <h2 class="mb-4 text-lg font-semibold text-slate-900">Recent Employees</h2>
+        @if (recentEmployees.length === 0) {
+          <div class="flex flex-col items-center justify-center py-8 text-center">
+            <svg
+              class="mb-3 h-10 w-10 text-slate-300"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+              />
+            </svg>
+            <p class="text-sm text-slate-500">No employees yet</p>
+            <a
+              routerLink="/employees/new"
+              class="mt-2 text-sm font-medium text-primary-600 hover:text-primary-500"
+              >Add your first employee</a
+            >
+          </div>
+        } @else {
+          <div class="flex flex-col divide-y divide-slate-100">
+            @for (emp of recentEmployees; track emp.id) {
+              <a
+                [routerLink]="['/employees', emp.id]"
+                class="flex items-center gap-3 py-3 transition-colors hover:bg-slate-50 rounded-lg px-2 -mx-2"
+              >
+                <div
+                  class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700 text-sm font-medium uppercase"
+                >
+                  {{ emp.name.charAt(0) }}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-medium text-slate-900 truncate">
+                    {{ emp.name }}
+                  </p>
+                  <p class="text-xs text-slate-500 truncate">
+                    {{ emp.description || 'No description' }}
+                  </p>
+                </div>
+                <svg
+                  class="h-4 w-4 flex-shrink-0 text-slate-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </a>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,145 @@
+<div
+  class="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12"
+>
+  <div class="w-full max-w-md">
+    <!-- Logo -->
+    <div class="mb-8 text-center">
+      <div
+        class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-600 text-white"
+      >
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"
+          />
+        </svg>
+      </div>
+      <h1 class="text-2xl font-bold text-slate-900">Create account</h1>
+      <p class="mt-1 text-sm text-slate-500">Join Employee Hierarchy</p>
+    </div>
+
+    <!-- Card -->
+    <div class="card p-6">
+      <!-- Error message -->
+      @if (errorMessage) {
+        <div
+          class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+        >
+          {{ errorMessage }}
+        </div>
+      }
+
+      <!-- Success message -->
+      @if (successMessage) {
+        <div
+          class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700"
+        >
+          {{ successMessage }}
+        </div>
+      }
+
+      <form (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+        <div>
+          <label for="username" class="input-label">Username</label>
+          <input
+            id="username"
+            type="text"
+            class="input-field"
+            placeholder="Choose a username"
+            [(ngModel)]="form.username"
+            name="username"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="email" class="input-label"
+            >Email <span class="text-slate-400">(optional)</span></label
+          >
+          <input
+            id="email"
+            type="email"
+            class="input-field"
+            placeholder="your@email.com"
+            [(ngModel)]="form.email"
+            name="email"
+            autocomplete="email"
+          />
+        </div>
+
+        <div>
+          <label for="password" class="input-label">Password</label>
+          <input
+            id="password"
+            type="password"
+            class="input-field"
+            placeholder="At least 6 characters"
+            [(ngModel)]="form.password"
+            name="password"
+            autocomplete="new-password"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="confirmPassword" class="input-label"
+            >Confirm Password</label
+          >
+          <input
+            id="confirmPassword"
+            type="password"
+            class="input-field"
+            placeholder="Repeat your password"
+            [(ngModel)]="form.confirmPassword"
+            name="confirmPassword"
+            autocomplete="new-password"
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="btn-primary mt-2 w-full"
+          [disabled]="isLoading"
+        >
+          @if (isLoading) {
+            <svg
+              class="h-4 w-4 animate-spin"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+              ></circle>
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+              ></path>
+            </svg>
+            Creating account...
+          } @else {
+            Create account
+          }
+        </button>
+      </form>
+
+      <p class="mt-6 text-center text-sm text-slate-500">
+        Already have an account?
+        <a
+          routerLink="/login"
+          class="font-medium text-primary-600 hover:text-primary-500"
+          >Sign in</a
+        >
+      </p>
+    </div>
+  </div>
+</div>

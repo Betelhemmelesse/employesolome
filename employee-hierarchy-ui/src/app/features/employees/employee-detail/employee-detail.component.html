@@ -1,0 +1,236 @@
+<div class="flex flex-col gap-6">
+  @if (isLoading) {
+    <div class="flex items-center justify-center py-20">
+      <svg
+        class="h-8 w-8 animate-spin text-primary-600"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          class="opacity-25"
+          cx="12"
+          cy="12"
+          r="10"
+          stroke="currentColor"
+          stroke-width="4"
+        ></circle>
+        <path
+          class="opacity-75"
+          fill="currentColor"
+          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+        ></path>
+      </svg>
+    </div>
+  } @else if (employee) {
+    <!-- Breadcrumbs -->
+    <nav class="flex items-center gap-1 text-sm text-slate-500">
+      <a routerLink="/employees" class="hover:text-primary-600 transition-colors"
+        >Employees</a
+      >
+      @for (crumb of breadcrumbs; track crumb.id; let last = $last) {
+        <svg class="h-4 w-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5l7 7-7 7"
+          />
+        </svg>
+        @if (last) {
+          <span class="font-medium text-slate-900">{{ crumb.name }}</span>
+        } @else {
+          <a
+            [routerLink]="['/employees', crumb.id]"
+            class="hover:text-primary-600 transition-colors"
+            >{{ crumb.name }}</a
+          >
+        }
+      }
+    </nav>
+
+    <!-- Header -->
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div class="flex items-center gap-4">
+        <div
+          class="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl bg-primary-100 text-primary-700 text-xl font-bold uppercase"
+        >
+          {{ employee.name.charAt(0) }}
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">{{ employee.name }}</h1>
+          <p class="mt-0.5 text-sm text-slate-500">
+            {{ employee.description || 'No description provided' }}
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a
+          [routerLink]="['/employees', employee.id, 'edit']"
+          class="btn-secondary"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+            />
+          </svg>
+          Edit
+        </a>
+        <button class="btn-danger" (click)="confirmDelete()">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+            />
+          </svg>
+          Delete
+        </button>
+      </div>
+    </div>
+
+    <!-- Info cards -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <!-- Details -->
+      <div class="card p-5">
+        <h2 class="mb-4 text-lg font-semibold text-slate-900">Details</h2>
+        <dl class="flex flex-col gap-4">
+          <div>
+            <dt class="text-sm font-medium text-slate-500">Name</dt>
+            <dd class="mt-0.5 text-sm text-slate-900">{{ employee.name }}</dd>
+          </div>
+          <div>
+            <dt class="text-sm font-medium text-slate-500">Description</dt>
+            <dd class="mt-0.5 text-sm text-slate-900">
+              {{ employee.description || 'No description' }}
+            </dd>
+          </div>
+          <div>
+            <dt class="text-sm font-medium text-slate-500">Parent</dt>
+            <dd class="mt-0.5 text-sm">
+              @if (parentEmployee) {
+                <a
+                  [routerLink]="['/employees', parentEmployee.id]"
+                  class="font-medium text-primary-600 hover:text-primary-500"
+                  >{{ parentEmployee.name }}</a
+                >
+              } @else {
+                <span class="text-slate-900">None (Root employee)</span>
+              }
+            </dd>
+          </div>
+          <div>
+            <dt class="text-sm font-medium text-slate-500">Employee ID</dt>
+            <dd class="mt-0.5 text-sm text-slate-900 font-mono">{{ employee.id }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Subordinates -->
+      <div class="card p-5">
+        <h2 class="mb-4 text-lg font-semibold text-slate-900">
+          Direct Subordinates
+          <span class="ml-1 text-sm font-normal text-slate-500"
+            >({{ subordinates.length }})</span
+          >
+        </h2>
+        @if (subordinates.length === 0) {
+          <div class="flex flex-col items-center justify-center py-8 text-center">
+            <svg
+              class="mb-2 h-8 w-8 text-slate-300"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+              />
+            </svg>
+            <p class="text-sm text-slate-500">No direct subordinates</p>
+          </div>
+        } @else {
+          <div class="flex flex-col divide-y divide-slate-100">
+            @for (sub of subordinates; track sub.id) {
+              <a
+                [routerLink]="['/employees', sub.id]"
+                class="flex items-center gap-3 rounded-lg px-2 py-3 -mx-2 transition-colors hover:bg-slate-50"
+              >
+                <div
+                  class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700 text-xs font-medium uppercase"
+                >
+                  {{ sub.name.charAt(0) }}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-medium text-slate-900 truncate">
+                    {{ sub.name }}
+                  </p>
+                  <p class="text-xs text-slate-500 truncate">
+                    {{ sub.description || 'No description' }}
+                  </p>
+                </div>
+                <svg
+                  class="h-4 w-4 flex-shrink-0 text-slate-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </a>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Delete Confirmation Modal -->
+  @if (deleteConfirm && employee) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 px-4">
+      <div class="card w-full max-w-md p-6">
+        <div class="flex items-start gap-4">
+          <div
+            class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-red-100"
+          >
+            <svg
+              class="h-5 w-5 text-red-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"
+              />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-slate-900">Delete Employee</h3>
+            <p class="mt-1 text-sm text-slate-500">
+              Are you sure you want to delete
+              <span class="font-medium text-slate-700">{{ employee.name }}</span
+              >? This action cannot be undone.
+            </p>
+          </div>
+        </div>
+        <div class="mt-6 flex justify-end gap-3">
+          <button class="btn-secondary" (click)="cancelDelete()">Cancel</button>
+          <button class="btn-danger" (click)="executeDelete()">Delete</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

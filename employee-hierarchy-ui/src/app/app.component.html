@@ -1,0 +1,26 @@
+<div class="min-h-screen bg-slate-50">
+  <!-- Authenticated layout with navbar + sidebar -->
+  @if (authService.isLoggedIn()) {
+    <app-navbar (menuToggle)="toggleSidebar()" />
+
+    <div class="flex pt-16">
+      <app-sidebar [isOpen]="sidebarOpen" (closeSidebar)="closeSidebar()" />
+
+      <!-- Main content area -->
+      <main class="flex-1 lg:ml-64 p-6 min-h-[calc(100vh-4rem)]">
+        <router-outlet />
+      </main>
+    </div>
+
+    <!-- Mobile overlay -->
+    @if (sidebarOpen) {
+      <div
+        class="fixed inset-0 z-20 bg-slate-900/50 lg:hidden"
+        (click)="closeSidebar()"
+      ></div>
+    }
+  } @else {
+    <!-- Unauthenticated: full-screen content (login/register) -->
+    <router-outlet />
+  }
+</div>
